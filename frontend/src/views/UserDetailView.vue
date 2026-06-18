@@ -23,7 +23,7 @@ onMounted(async () => {
 
 <template>
   <main>
-    <button @click="$router.back()">Back</button>
+    <button class="back" @click="$router.back()">Back</button>
     <h1>User Details</h1>
 
     <p v-if="error">Unable to load this user. They may not exist.</p>
@@ -55,12 +55,20 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+  button.back {
+    font-size: 1.4rem;
+    padding: 0.4rem 0.8rem;
+  }
+
   dt {
     font-weight: bold;
     margin-top: 1rem;
+    font-size: 1.2rem;
   }
 
   dd {
     margin-left: 0;
+    font-size: 1.4rem;
+    color: var(--color-heading);
   }
 </style>

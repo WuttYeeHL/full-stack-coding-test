@@ -26,6 +26,7 @@ onMounted(async () => {
           <th>ID</th>
           <th>Last Name</th>
           <th>First Name</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -33,10 +34,10 @@ onMounted(async () => {
           <td>{{ user.id }}</td>
           <td>{{ user.last_name }}</td>
           <td>{{ user.first_name }}</td>
-          <td>
+          <td class="actions">
             <router-link :to="`/user/${user.id}`">
               <button>Details</button>
-            </router-link> 
+            </router-link>
           </td>
         </tr>
       </tbody>
@@ -45,13 +46,39 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 1rem;
+    vertical-align: middle;
+  }
+
   thead tr th {
     text-align: left;
     font-weight: bold;
+    font-size: 1.2rem;
   }
 
   tbody tr:nth-child(odd) {
     background-color: var(--color-border);
+  }
+
+  tbody td {
+    font-size: 1.4rem;
+    color: var(--color-heading);
+  }
+
+  td.actions {
+    text-align: right;
+  }
+
+  td.actions button {
+    font-size: 1.4rem;
+    padding: 0.4rem 0.8rem;
   }
 </style>
   
